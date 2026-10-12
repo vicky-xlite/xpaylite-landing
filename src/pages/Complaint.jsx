@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState } from "react";
 import {
     Container,
     Typography,
@@ -9,347 +9,350 @@ import {
     InputLabel,
     Select,
     MenuItem,
-    CircularProgress
-} from "@mui/material"
-import NavLayout from "../layouts/NavLayout"
-import SupportAgentIcon from "@mui/icons-material/SupportAgent"
-import AccessTimeIcon from "@mui/icons-material/AccessTime"
-import TrackChangesIcon from "@mui/icons-material/TrackChanges"
-import SendIcon from "@mui/icons-material/Send"
-import ReportProblemIcon from "@mui/icons-material/ReportProblem"
-import { submitComplaint } from "../api/complaintApi"
+    CircularProgress,
+} from "@mui/material";
+
+import NavLayout from "../layouts/NavLayout";
+import emailjs from "@emailjs/browser";
+import { submitComplaint } from "../api/complaintApi";
 
 function Complaint() {
-
-    const complaintTypes = [
-        "Transaction / Payment",
-        "Account / KYC",
-        "API / Technical",
-        "Refund / Dispute",
-        "Service Quality",
-        "Other"
-    ]
-
-    // const handleSubmit = (e) => {
-    //     e.preventDefault()
-    //     alert("Complaint submitted successfully!")
-    // }
-
-    // const [complaintType, setComplaintType] = useState("")
-
-    // const handleTypeChange = (event) => {
-    //     setComplaintType(event.target.value)
-    // }
 
     const [formData, setFormData] = useState({
         name: "",
         email: "",
         mobile: "",
         complaint_type: "",
-        // transaction_id: "",
-        message: ""
-    })
+        message: "",
+    });
 
-    const [loading, setLoading] = useState(false)
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
         setFormData({
             ...formData,
-            [e.target.name]: e.target.value
-        })
-    }
+            [e.target.name]: e.target.value,
+        });
+    };
 
     const handleSubmit = async (e) => {
-        e.preventDefault()
+        e.preventDefault();
+
+        if (!formData.name.trim()) {
+            alert("Please enter your full name.");
+            return;
+        }
+
+        if (!formData.email.trim()) {
+            alert("Please enter your email.");
+            return;
+        }
+
+        if (!formData.mobile.trim()) {
+            alert("Please enter your mobile number.");
+            return;
+        }
+
+        if (!formData.complaint_type) {
+            alert("Please select a complaint type.");
+            return;
+        }
+
+        if (!formData.message.trim()) {
+            alert("Please describe your complaint.");
+            return;
+        }
 
         try {
-            setLoading(true)
+            setLoading(true);
 
-            const res = await submitComplaint(formData)
+            // Save complaint to Laravel
+            await submitComplaint(formData);
 
-            alert(res.message || "Complaint submitted successfully")
+            // Send complaint email
+            await emailjs.send(
+                "service_34303jv",
+                "template_wosq679",
+                {
+                    name: formData.name,
+                    email: formData.email,
+                    mobile: formData.mobile,
+                    complaint_type: formData.complaint_type,
+                    message: formData.message,
+                },
+                {
+                    publicKey: "sHwlOZbX25xWGFc6U",
+                }
+            );
 
-            // reset form
+            alert(
+                "Complaint submitted successfully. Our team will contact you soon."
+            );
+
             setFormData({
                 name: "",
                 email: "",
                 mobile: "",
                 complaint_type: "",
-                // transaction_id: "",
-                message: ""
-            })
+                message: "",
+            });
 
-        } catch (err) {
-            alert(err.message || "Something went wrong")
+        } catch (error) {
+            console.error("Complaint submission error:", error);
+
+            alert(
+                error?.message ||
+                "Something went wrong. Please try again."
+            );
+
         } finally {
-            setLoading(false)
+            setLoading(false);
         }
-    }
-    const cardStyle = {
-        p: 3,
-        mb: 2,
-        borderRadius: 3,
-        background: "#f8fafc",
-        boxShadow: "0 5px 20px rgba(0,0,0,0.05)",
-        transition: "0.3s",
-        "&:hover": {
-            transform: "translateY(-5px)",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.1)"
-        }
-    }
-    const iconBox = (color) => ({
-        width: 40,
-        height: 40,
-        borderRadius: "10px",
-        background: color,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexShrink: 0,
-    })
-    const inputStyle = {
-    mb: 1.5,
-    // "& .MuiInputBase-input": {
-    //     fontSize: "0.85rem"
-    // },
-    "& .MuiInputLabel-root": {
-        fontSize: "0.85rem"
-    }
-}
+    };
 
     return (
+        <NavLayout>
 
-        <>
-            <NavLayout title="Complaint" subtitle='Home -> Complaint' />
-
-            <Box
+            <Container
+                maxWidth={false}
                 sx={{
-                    background: "linear-gradient(135deg, #f0f4ff, #f9fafb)",
-                    py: 6
+                    maxWidth: "650px",
+                    mx: "auto",
+                    px: {
+                        xs: 2,
+                        sm: 3,
+                    },
+                    py: {
+                        xs: 3,
+                        sm: 4,
+                    },
                 }}
             >
-                <Container maxWidth="lg" disableGutters>
-                    {/* <Box
+
+                {/* Heading */}
+                <Typography
                     sx={{
-                        background: "linear-gradient(135deg, #f0f4ff, #f9fafb)",
-                        // width: '100%'
-                        // py: 6
+                        fontSize: {
+                            xs: "28px",
+                            sm: "32px",
+                        },
+                        fontWeight: 700,
+                        color: "#000",
+                        lineHeight: 1.2,
+                        mb: 1,
                     }}
-                > */}
-                    <Box
+                >
+                    Register Complaint!
+                </Typography>
+
+                {/* Subtitle */}
+                <Typography
+                    sx={{
+                        fontSize: {
+                            xs: "19px",
+                            sm: "20px",
+                        },
+                        color: "#5f6368",
+                        mb: 3.5,
+                        lineHeight: 1.5,
+                    }}
+                >
+                    Please fill the form below and our team will contact you.
+                </Typography>
+
+
+                {/* Form */}
+                <Box
+                    component="form"
+                    onSubmit={handleSubmit}
+                >
+
+                    {/* Full Name */}
+                    <TextField
+                        fullWidth
+                        name="name"
+                        label="Full Name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        variant="outlined"
                         sx={{
-                            display: "grid",
-                            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-                            gap: 5,
-                            alignItems: "flex-start",
-                            justifyContent: 'space-between',
-                            p:{xs:2,md: 6}
+                            mb: 2,
+                            "& .MuiOutlinedInput-root": {
+                                borderRadius: "5px",
+                                height: "50px",
+                            },
+                            "& .MuiInputLabel-root": {
+                                fontSize: "16px",
+                            },
+                        }}
+                    />
+
+
+                    {/* Email */}
+                    <TextField
+                        fullWidth
+                        name="email"
+                        label="Email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        variant="outlined"
+                        sx={{
+                            mb: 2,
+                            "& .MuiOutlinedInput-root": {
+                                borderRadius: "5px",
+                                height: "50px",
+                            },
+                            "& .MuiInputLabel-root": {
+                                fontSize: "16px",
+                            },
+                        }}
+                    />
+
+
+                    {/* Mobile */}
+                    <TextField
+                        fullWidth
+                        name="mobile"
+                        label="Mobile Number"
+                        type="tel"
+                        value={formData.mobile}
+                        onChange={handleChange}
+                        required
+                        inputProps={{
+                            maxLength: 10,
+                        }}
+                        variant="outlined"
+                        sx={{
+                            mb: 2,
+                            "& .MuiOutlinedInput-root": {
+                                borderRadius: "5px",
+                                height: "50px",
+                            },
+                            "& .MuiInputLabel-root": {
+                                fontSize: "16px",
+                            },
+                        }}
+                    />
+
+
+                    {/* Complaint Type */}
+                    <FormControl
+                        fullWidth
+                        required
+                        sx={{
+                            mb: 2,
                         }}
                     >
-                        {/* LEFT SIDE */}
-                        {/* <Box>
-                        <Typography variant="h5" fontWeight="bold" mb={3}>
-                            Need Help?
-                        </Typography>
+                        <InputLabel>
+                            Complaint Type
+                        </InputLabel>
 
-                        <Box sx={cardStyle}>
-                            <Typography fontWeight={600} mb={1}>
-                                Quick Resolution
-                            </Typography>
-                            <Typography variant="body2" color="text.secondary">
-                                Our team ensures your complaints are handled within 24–48 hours.
-                            </Typography>
-                        </Box>
-
-                        <Box sx={cardStyle}>
-                            <Typography fontWeight={600} mb={1}>
-                                Track Your Issue
-                            </Typography>
-                            <Typography variant="body2" color="text.secondary">
-                                Use your transaction ID to track complaint status easily.
-                            </Typography>
-                        </Box>
-
-                        <Box sx={cardStyle}>
-                            <Typography fontWeight={600} mb={1}>
-                                24/7 Support
-                            </Typography>
-                            <Typography variant="body2" color="text.secondary">
-                                Our support team is always available to assist you.
-                            </Typography>
-                        </Box>
-                    </Box> */}
-                        <Box>
-                            <Typography variant="h5" fontWeight="bold" mb={3}>
-                                Need Help?
-                            </Typography>
-
-                            {/* CARD 1 */}
-                            <Box sx={{ ...cardStyle, display: "flex", gap: 2, alignItems: "flex-start" }}>
-                                <Box sx={iconBox("#3b82f6")}>
-                                    <AccessTimeIcon sx={{ color: "#fff" }} />
-                                </Box>
-                                <Box>
-                                    <Typography fontWeight={600}>Quick Resolution</Typography>
-                                    <Typography variant="body2" color="text.secondary">
-                                        Our team resolves complaints within 24–48 hours.
-                                    </Typography>
-                                </Box>
-                            </Box>
-
-                            {/* CARD 2 */}
-                            <Box sx={{ ...cardStyle, display: "flex", gap: 2 }}>
-                                <Box sx={iconBox("#22c55e")}>
-                                    <TrackChangesIcon sx={{ color: "#fff" }} />
-                                </Box>
-                                <Box>
-                                    <Typography fontWeight={600}>Track Your Issue</Typography>
-                                    <Typography variant="body2" color="text.secondary">
-                                        Easily track complaints using your transaction details.
-                                    </Typography>
-                                </Box>
-                            </Box>
-
-                            {/* CARD 3 */}
-                            <Box sx={{ ...cardStyle, display: "flex", gap: 2 }}>
-                                <Box sx={iconBox("#f59e0b")}>
-                                    <SupportAgentIcon sx={{ color: "#fff" }} />
-                                </Box>
-                                <Box>
-                                    <Typography fontWeight={600}>24/7 Support</Typography>
-                                    <Typography variant="body2" color="text.secondary">
-                                        Our team is always available for your assistance.
-                                    </Typography>
-                                </Box>
-                            </Box>
-                        </Box>
-                        <Box
+                        <Select
+                            name="complaint_type"
+                            value={formData.complaint_type}
+                            onChange={handleChange}
+                            label="Complaint Type"
                             sx={{
-                                p: {xs:3, md:5},
-                                borderRadius: 4,
-                                background: "#ffffff",
-                                boxShadow: "0 20px 50px rgba(0,0,0,0.08)",
-                                border: "1px solid #f1f5f9"
+                                height: "50px",
+                                borderRadius: "5px",
                             }}
                         >
+                            <MenuItem value="Transaction / Payment">
+                                Transaction / Payment
+                            </MenuItem>
 
-                            <Typography
-                                variant="h5"
-                                fontWeight="bold"
-                                gutterBottom
-                            >
-                                Register Complaint
-                            </Typography>
+                            <MenuItem value="Account / KYC">
+                                Account / KYC
+                            </MenuItem>
 
-                            <Typography color="text.secondary" sx={{ mb: 3 }}>
-                                Please fill the form below and our team will contact you.
-                            </Typography>
+                            <MenuItem value="API / Technical">
+                                API / Technical
+                            </MenuItem>
 
-                            <form onSubmit={handleSubmit}>
+                            <MenuItem value="Refund / Dispute">
+                                Refund / Dispute
+                            </MenuItem>
 
-                                <TextField
-                                    fullWidth
-                                    label="Full Name"
-                                    size="small"
-                                    // margin="normal"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    required
-                                    sx={inputStyle}
-                                />
+                            <MenuItem value="Service Quality">
+                                Service Quality
+                            </MenuItem>
 
-                                <TextField
-                                    fullWidth
-                                    label="Email"
-                                    size="small"
-                                    // margin="normal"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    required
-                                    sx={inputStyle}
-                                />
+                            <MenuItem value="Other">
+                                Other
+                            </MenuItem>
+                        </Select>
+                    </FormControl>
 
-                                <TextField
-                                    fullWidth
-                                    label="Mobile Number"
-                                    size="small"
-                                    // margin="normal"
-                                    name="mobile"
-                                    value={formData.mobile}
-                                    onChange={handleChange}
-                                    required
-                                    sx={inputStyle}
-                                />
 
-                                <FormControl fullWidth size="small" required sx={inputStyle}>
-                                    <InputLabel>Complaint Type</InputLabel>
+                    {/* Complaint Description */}
+                    <TextField
+                        fullWidth
+                        name="message"
+                        label="Describe your complaint in detail (transaction ID, date, and issue)..."
+                        value={formData.message}
+                        onChange={handleChange}
+                        required
+                        multiline
+                        rows={5}
+                        variant="outlined"
+                        sx={{
+                            mb: 3,
+                            "& .MuiOutlinedInput-root": {
+                                borderRadius: "5px",
+                            },
+                            "& .MuiInputLabel-root": {
+                                fontSize: "16px",
+                            },
+                        }}
+                    />
 
-                                    <Select
-                                        name="complaint_type"
-                                        value={formData.complaint_type}
-                                        label="Complaint Type"
-                                        onChange={handleChange}
-                                    >
 
-                                        {complaintTypes.map((type) => (
-                                            <MenuItem key={type} value={type}>
-                                                {type}
-                                            </MenuItem>
-                                        ))}
+                    {/* Submit Button */}
+                    <Button
+                        type="submit"
+                        fullWidth
+                        variant="contained"
+                        disabled={loading}
+                        sx={{
+                            height: "46px",
+                            backgroundColor: "#12479b",
+                            color: "#fff",
+                            fontSize: "18px",
+                            fontWeight: 500,
+                            borderRadius: "5px",
+                            boxShadow:
+                                "0px 2px 5px rgba(0,0,0,0.25)",
 
-                                    </Select>
+                            "&:hover": {
+                                backgroundColor: "#0d3d86",
+                            },
 
-                                </FormControl>
+                            "&:disabled": {
+                                backgroundColor: "#12479b",
+                                color: "#fff",
+                                opacity: 0.8,
+                            },
+                        }}
+                    >
+                        {loading ? (
+                            <CircularProgress
+                                size={24}
+                                sx={{ color: "#fff" }}
+                            />
+                        ) : (
+                            "SUBMIT COMPLAINT"
+                        )}
+                    </Button>
 
-                                {/* <TextField
-                                    fullWidth
-                                    label="Transaction ID (optional)"
-                                    margin="normal"
-                                    name="transaction_id"
-                                    value={formData.transaction_id}
-                                    onChange={handleChange}
-                                /> */}
+                </Box>
 
-                                <TextField
-                                    fullWidth
-                                    label="Describe your complaint in detail (transaction ID, date, and issue)..."
-                                    multiline
-                                    rows={4}
-                                    size="small"
-                                    // margin="normal"
-                                    name="message"
-                                    value={formData.message}
-                                    onChange={handleChange}
-                                    required
-                                    sx={inputStyle}
-                                />
+            </Container>
 
-                                <Button
-                                    type="submit"
-                                    variant="contained"
-                                    // endIcon={!loading && (
-                                    //     <SendIcon sx={{ size: 'small' }} />
-                                    // )}
-                                    fullWidth
-                                    sx={{ mt: 1, background: "#0B3D91" }}
-                                    disabled={loading}
-                                >
-                                    {loading ? <CircularProgress size={24} /> : "Submit Complaint"}
-                                </Button>
-
-                            </form>
-
-                        </Box>
-                    </Box>
-                    {/* </Box> */}
-                    {/* </Box> */}
-                </Container>
-            </Box>
-            {/* </NavLayout> */}
-        </>
-    )
+        </NavLayout>
+    );
 }
 
-export default Complaint
+export default Complaint;
