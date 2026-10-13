@@ -36,7 +36,11 @@ export const footerData = {
     "Android App Development"
   ],
 //   navLinks: ["Home", "About", "Services", "Developers", "Security", "Contact"],
-  bottomLinks: ["Privacy Policy", "Terms and Conditions"]
+  bottomLinks: [
+    "Privacy Policy",
+    "Terms and Conditions",
+    "Refund Policy"
+]
 }
 
 export const footerRoutes = {
@@ -44,7 +48,7 @@ export const footerRoutes = {
     "Security": "/complaint",
     "Contact": "/contactus",
     "Privacy Policy": "/privacypolicy",
-    "Refund Policy": "/privacypolicy",
-    "Terms and Conditions": "/privacypolicy",
+    "Refund Policy": "/refund-policy",
+    "Terms and Conditions": "/terms-and-conditions",
     // add any other COMPANY / Services / Software items here too
 }

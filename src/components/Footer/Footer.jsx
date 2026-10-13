@@ -206,34 +206,47 @@ function Footer() {
                         © 2025 Powered By MudraMarvel Pvt. Ltd.
                     </Typography>
 
-                    <Box sx={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
-                        {footerData.bottomLinks.map((item) => (
-                            <Box
-                                key={item}
-                                component={LinkV2}
-                                to="/privacypolicy"
-                                state={{ title: `${item}`, user: `Home -> ${item}` }}
-                                onClick={() => window.scrollTo(0, 0)}
-                                sx={{
-                                    display: "inline-block",
-                                    fontSize: "0.85rem",
-                                    marginBottom: 0,
-                                    color: "#ffffff",
-                                    textDecoration: "none",
-                                    opacity: 0.8,
-                                    "&:hover": {
-                                        opacity: 1,
-                                        textDecoration: "underline"
-                                    },
-                                    "&:visited": {
-                                        color: "#ffffff" 
-                                    }
-                                }}
-                            >
-                                {item}
-                            </Box>
-                        ))}
-                    </Box>
+                    
+<Box sx={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
+    {footerData.bottomLinks.map((item) => {
+        const routes = {
+            "Privacy Policy": "/privacypolicy",
+            "Terms and Conditions": "/terms-and-conditions",
+            "Refund Policy": "/refund-policy"
+        };
+
+        return (
+            <Box
+                key={item}
+                component={LinkV2}
+                to={routes[item] || "/"}
+                state={{
+                    title: item,
+                    user: `Home -> ${item}`
+                }}
+                onClick={() => window.scrollTo(0, 0)}
+                sx={{
+                    display: "inline-block",
+                    fontSize: "0.85rem",
+                    marginBottom: 0,
+                    color: "#ffffff",
+                    textDecoration: "none",
+                    opacity: 0.8,
+                    "&:hover": {
+                        opacity: 1,
+                        textDecoration: "underline"
+                    },
+                    "&:visited": {
+                        color: "#ffffff"
+                    }
+                }}
+            >
+                {item}
+            </Box>
+        );
+    })}
+</Box>
+
                 </Box>
             </Container>
         </Box>
