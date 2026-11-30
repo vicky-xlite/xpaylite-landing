@@ -71,6 +71,40 @@ const ContactInfo = () => {
             <Box sx={{ ...contactTextStyles, fontSize: '12px' }}>
                 Mon–Sat, 10 AM – 6 PM IST
             </Box>
+
+            
+<Box sx={{ mt: 1.5, display: 'flex', flexDirection: 'column', gap: 1 }}>
+    <Typography sx={{ color: "#ffffff", fontWeight: 600, fontSize: "14px" }}>
+        Follow Us
+    </Typography>
+
+    {[
+        { name: "Facebook", url: "https://www.facebook.com/share/1DvEH7B9PC/" },
+        { name: "Instagram", url: "https://www.instagram.com/mudramarvelpvtltd?stkn=NzZ6cDJuYTZxbXQw" },
+        { name: "X (Twitter)", url: "https://x.com/Xpaylite" },
+        { name: "YouTube", url: "https://www.youtube.com/@XpayliteServices" }
+    ].map((social) => (
+        <Link
+            key={social.name}
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{
+                color: "#ffffff",
+                fontSize: "13px",
+                opacity: 0.8,
+                textDecoration: "none",
+                "&:hover": {
+                    opacity: 1,
+                    textDecoration: "underline"
+                }
+            }}
+        >
+            {social.name}
+        </Link>
+    ))}
+</Box>
+
         </Box>
     )
 }
