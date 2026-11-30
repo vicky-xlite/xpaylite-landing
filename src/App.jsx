@@ -13,6 +13,7 @@ import Blogs from "./pages/Blogs"
 import PrivacyPolicy from "./pages/PrivacyPolicy"
 import TermsConditions from "./pages/TermsConditions"
 import RefundPolicy from "./pages/RefundPolicy"
+import BlogDetails from "./pages/BlogDetails";
 // import Transactions from "./pages/Transactions"
 
 function App() {
@@ -32,9 +33,8 @@ function App() {
           <Route path="/complaint" element={<Complaint />} />
           <Route path="/privacypolicy" element={<PrivacyPolicy />} />
           <Route path="/terms-and-conditions" element={<TermsConditions />}/>
-        <Route path="/refund-policy"
-    element={<RefundPolicy />}
-/>
+          <Route path="/refund-policy" element={<RefundPolicy />}/>
+          <Route path="/blog/:slug" element={<BlogDetails />} />
           
         </Route>
 
