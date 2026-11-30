@@ -241,8 +241,35 @@ export default function Products({ comingFrom, title, subtitle }) {
                                 </ul>
                             </Typography>
 
+                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
+                                7. Data Retention Period
+                            </Typography>
+
+                            <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
+                                <p><strong></strong></p>
+                                <ul style={{ marginTop: 0, marginBottom: '16px', paddingLeft: '20px' }}>
+                                    <li>We retain your Personal Data for a period of 6 months.</li>
+                                    <li>We collect and generate various data points about you during your use of our services.</li>
+                                    <li>Any data through which you can be identified is referred to as "Personal Data".</li>
+                                    <li>Personal Data does not include information that is freely available or accessible in the public domain.</li>
+                                </ul>
+
+                                <p><strong>Data Privacy & Protection</strong></p>
+                                <ul style={{ marginTop: 0, marginBottom: '16px', paddingLeft: '20px' }}>
+                                    <li>Your privacy is of utmost importance to us, and protecting your Personal Data is one of our key commitments.</li>
+                                    <li>We take appropriate measures to maintain the privacy and security of your Personal Data.</li>
+                                </ul>
+
+                                <p><strong>Applicable Laws & Regulations</strong></p>
+                                <ul style={{ marginTop: 0, marginBottom: '16px', paddingLeft: '20px' }}>
+                                    <li>We are governed by the applicable laws and regulations in India.</li>
+                                    <li>These include the Information Technology Act, 2000.</li>
+                                    <li>We also comply with the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, to maintain the privacy and protection of your Personal Data.</li>
+                                </ul>
+                            </Typography>
+
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                7. Third-Party Websites
+                                8. Third-Party Websites
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 Our platform may contain links to external websites, partner services, or advertisements that redirect you to third-party platforms. Please be aware:
@@ -255,7 +282,7 @@ export default function Products({ comingFrom, title, subtitle }) {
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                8. Changes to This Privacy Policy
+                                9. Changes to This Privacy Policy
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 Xpaylite reserves the right to modify, update, or revise this Privacy Policy at its sole discretion. Changes may reflect updates in technology, regulatory developments, or service enhancements.
@@ -268,7 +295,7 @@ export default function Products({ comingFrom, title, subtitle }) {
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                9. Your Acceptance of These Terms
+                                10. Your Acceptance of These Terms
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 <ul style={{ marginTop: 0, marginBottom: '16px', paddingLeft: '20px' }}>
@@ -281,7 +308,7 @@ export default function Products({ comingFrom, title, subtitle }) {
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                10. Your Rights
+                                11. Your Rights
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 As a Data Principal under the Digital Personal Data Protection Act, 2023 and other Applicable Laws, you have the right to access, review, correct, update, withdraw, or restrict the use of your Personal Information stored with us.
@@ -300,7 +327,7 @@ export default function Products({ comingFrom, title, subtitle }) {
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                11. Contact Us
+                                12. Contact Us
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 <p><strong>Phone:</strong>  +91 9762357400</p>
@@ -322,7 +349,7 @@ export default function Products({ comingFrom, title, subtitle }) {
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                12. Governing Law and Dispute Resolution
+                                13. Governing Law and Dispute Resolution
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 This Privacy Policy shall be governed by and construed in accordance with the laws of India.
