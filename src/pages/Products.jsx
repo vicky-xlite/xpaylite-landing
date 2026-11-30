@@ -104,29 +104,56 @@ export default function Products({ comingFrom, title, subtitle }) {
                                 <p>Once accepted, the refund will be processed within 10-15 working days.</p>
                             </Typography>
 
+                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
+                                7. Data Retention Period
+                            </Typography>
+
+                            <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
+                                <p><strong></strong></p>
+                                <ul style={{ marginTop: 0, marginBottom: '16px', paddingLeft: '20px' }}>
+                                    <li>We retain your Personal Data for a period of 6 months.</li>
+                                    <li>We collect and generate various data points about you during your use of our services.</li>
+                                    <li>Any data through which you can be identified is referred to as "Personal Data".</li>
+                                    <li>Personal Data does not include information that is freely available or accessible in the public domain.</li>
+                                </ul>
+
+                                <p><strong>Data Privacy & Protection</strong></p>
+                                <ul style={{ marginTop: 0, marginBottom: '16px', paddingLeft: '20px' }}>
+                                    <li>Your privacy is of utmost importance to us, and protecting your Personal Data is one of our key commitments.</li>
+                                    <li>We take appropriate measures to maintain the privacy and security of your Personal Data.</li>
+                                </ul>
+
+                                <p><strong>Applicable Laws & Regulations</strong></p>
+                                <ul style={{ marginTop: 0, marginBottom: '16px', paddingLeft: '20px' }}>
+                                    <li>We are governed by the applicable laws and regulations in India.</li>
+                                    <li>These include the Information Technology Act, 2000.</li>
+                                    <li>We also comply with the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, to maintain the privacy and protection of your Personal Data.</li>
+                                </ul>
+                            </Typography>
+
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                7. Refund Mode:
+                                8. Third-Party Websites
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 <p>The refund will be credited only to the same business bank account from which the original payment was made.</p>
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                8. Refund Amount:
+                                9. Changes to This Privacy Policy
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 <p>Only 50% of the paid amount will be refunded. The remaining 50% will be deducted towards consultation, processing fees, service charges, and operational costs.</p>
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                9. Non-Refundable Conditions:
+                                10. Your Acceptance of These Terms
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 <p>No refund will be provided if the client has already used our services, tools, leads, or breached company terms.</p>
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                10. Final Decision: 
+                                11. Your Rights
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 <p>The final decision regarding the refund will remain with <strong>Mudramarvel Pvt Ltd</strong>.</p>
@@ -136,7 +163,7 @@ export default function Products({ comingFrom, title, subtitle }) {
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                11. Contact Us
+                                12. Contact Us
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 <p><strong>Phone:</strong>  +91 9762357400</p>
@@ -162,7 +189,7 @@ export default function Products({ comingFrom, title, subtitle }) {
                             </Typography>
 
                             <Typography sx={{ fontSize: "18px", fontWeight: 600, mt: 3, mb: 1, color: "#1e3a8a" }}>
-                                12. Governing Law and Dispute Resolution
+                                13. Governing Law and Dispute Resolution
                             </Typography>
                             <Typography sx={{ mb: 2, color: "#555", lineHeight: 1.8 }}>
                                 This Privacy Policy shall be governed by and construed in accordance with the laws of India.
