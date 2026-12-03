@@ -85,7 +85,7 @@ const ContactInfo = () => {
     { name: "Instagram", url: "https://www.instagram.com/mudramarvelpvtltd?stkn=NzZ6cDJuYTZxbXQw", icon: <FaInstagram />, color: "#E4405F" },
     { name: "YouTube", url: "https://www.youtube.com/@XpayliteServices", icon: <FaYoutube />, color: "#FF0000" },
     { name: "Facebook", url: "https://www.facebook.com/share/1DvEH7B9PC/", icon: <FaFacebookF />, color: "#1877F2" },
-    { name: "X (Twitter)", url: "https://x.com/Xpaylite", icon: <FaXTwitter />, color: "#000000" }
+    { name: "X (Twitter)", url: "https://x.com/Xpaylite", icon: <FaXTwitter />, color: "#ffffff" }
     
 ].map((social) => (
     <Link
