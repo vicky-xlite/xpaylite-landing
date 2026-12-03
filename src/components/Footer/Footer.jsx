@@ -5,6 +5,7 @@ import EmailIcon from "@mui/icons-material/Email"
 import PhoneIcon from "@mui/icons-material/Phone"
 import LocationOnIcon from "@mui/icons-material/LocationOn"
 import { Link as LinkV2 } from "react-router-dom"
+import { FaFacebookF, FaInstagram, FaXTwitter, FaYoutube } from "react-icons/fa6";
 
 // Reusable styled components
 const FooterLink = styled(Link)(({ theme }) => ({
@@ -78,31 +79,39 @@ const ContactInfo = () => {
         Follow Us
     </Typography>
 
-    {[
-        { name: "Facebook", url: "https://www.facebook.com/share/1DvEH7B9PC/" },
-        { name: "Instagram", url: "https://www.instagram.com/mudramarvelpvtltd?stkn=NzZ6cDJuYTZxbXQw" },
-        { name: "X (Twitter)", url: "https://x.com/Xpaylite" },
-        { name: "YouTube", url: "https://www.youtube.com/@XpayliteServices" }
-    ].map((social) => (
-        <Link
-            key={social.name}
-            href={social.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            sx={{
-                color: "#ffffff",
-                fontSize: "13px",
-                opacity: 0.8,
-                textDecoration: "none",
-                "&:hover": {
-                    opacity: 1,
-                    textDecoration: "underline"
-                }
-            }}
-        >
-            {social.name}
-        </Link>
-    ))}
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+        
+{[
+    { name: "Instagram", url: "https://www.instagram.com/mudramarvelpvtltd?stkn=NzZ6cDJuYTZxbXQw", icon: <FaInstagram />, color: "#E4405F" },
+    { name: "YouTube", url: "https://www.youtube.com/@XpayliteServices", icon: <FaYoutube />, color: "#FF0000" },
+    { name: "Facebook", url: "https://www.facebook.com/share/1DvEH7B9PC/", icon: <FaFacebookF />, color: "#1877F2" },
+    { name: "X (Twitter)", url: "https://x.com/Xpaylite", icon: <FaXTwitter />, color: "#000000" }
+    
+].map((social) => (
+    <Link
+        key={social.name}
+        href={social.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={social.name}
+        sx={{
+            color: social.color,
+            fontSize: "22px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            transition: "0.3s",
+            "&:hover": {
+                transform: "scale(1.2)",
+                opacity: 0.8
+            }
+        }}
+    >
+        {social.icon}
+    </Link>
+))}
+
+    </Box>
 </Box>
 
         </Box>
