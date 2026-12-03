@@ -44,7 +44,7 @@ const ContactInfo = () => {
     const contactItems = [
         { Icon: EmailIcon, href: "mailto:info@mudramarvel.in", text: "info@mudramarvel.in" },
         { Icon: EmailIcon, href: "mailto:info@xpaylite.com", text: "info@xpaylite.com" },
-        { Icon: PhoneIcon, href: "tel: +919762357400", text: " +91 9762357400" }
+        { Icon: PhoneIcon, href: "tel: +919762357400", text: " +91 9634350506" }
     ]
 
     return (
